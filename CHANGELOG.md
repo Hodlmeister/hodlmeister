@@ -9,3 +9,4 @@ First public release.
 - Default price sources for BTC and the top 20 altcoins; more via `data/coins.json`.
 - `npm run check` validates the ledgers.
 - Docker image (nginx, amd64 + arm64) that reads your data folder at runtime.
+- Documentation site with a live demo on the example data: https://hodlmeister.github.io/hodlmeister/

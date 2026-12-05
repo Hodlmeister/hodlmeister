@@ -16,7 +16,9 @@
     "dev": "vite",
     "prebuild": "npm run data",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "docs:dev": "npm --prefix docs run dev",
+    "docs:build": "npm --prefix docs run build"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
@@ -33,5 +35,10 @@
     "@vitejs/plugin-react": "^6.3.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.0"
+  },
+  "homepage": "https://hodlmeister.github.io/hodlmeister/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hodlmeister/hodlmeister.git"
   }
 }

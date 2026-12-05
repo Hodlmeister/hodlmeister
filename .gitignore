@@ -14,3 +14,7 @@ data/*
 
 # your own import scripts (see docs/PROMPTS.md), their keys and caches
 scripts/local/
+
+# documentation site build output (docs/, VitePress)
+docs/.vitepress/cache/
+docs/.vitepress/dist/

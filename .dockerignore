@@ -11,3 +11,7 @@ data/*
 !data/*.example.sql
 !data/*.example.json
 scripts/local
+# the documentation site is not part of the image
+docs/node_modules
+docs/.vitepress/cache
+docs/.vitepress/dist

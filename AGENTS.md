@@ -27,3 +27,12 @@ own trade ledgers in `data/`. No backend.
 - Default coins: `src/lib/coins.default.json`. User additions: `data/coins.json`.
 - The app must never send ledger contents anywhere. External requests contain only coin symbols and dates.
 - UI text is English.
+
+## When changing the documentation
+
+- The site is VitePress in `docs/` with its own `package.json` (`npm run docs:dev`, `npm run docs:build`),
+  published to GitHub Pages by `.github/workflows/docs.yml` together with a demo of the app under `/demo/`.
+- `docs/LEDGER_FORMAT.md`, `docs/PROMPTS.md` and `docs/DEPLOY.md` keep their file names (prompts and the
+  README point to them) and must read well on GitHub too: plain Markdown, no VitePress-only syntax, links
+  between them by file name. The site maps them to `/ledger-format`, `/import-with-ai`, `/deploy`.
+- Screenshots in `docs/public/screenshots/` show the example data only, never a real ledger.

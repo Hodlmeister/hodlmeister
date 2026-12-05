@@ -61,7 +61,7 @@ banner at the top.
 
 ### 2a. Docker Compose (any system, also Synology "Project" and QNAP "Application")
 
-Put [`docker-compose.yml`](../docker-compose.yml) next to the `data` folder, then:
+Put [`docker-compose.yml`](https://github.com/Hodlmeister/hodlmeister/blob/main/docker-compose.yml) next to the `data` folder, then:
 
 ```
 docker compose up -d

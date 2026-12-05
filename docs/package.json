@@ -1,0 +1,14 @@
+{
+  "name": "hodlmeister-docs",
+  "private": true,
+  "type": "module",
+  "description": "The Hodlmeister documentation site (VitePress). Kept apart from the app so the Docker image doesn't install it.",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
