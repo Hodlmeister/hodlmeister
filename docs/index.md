@@ -38,7 +38,7 @@ features:
     details: One small Docker image for Synology, QNAP, Unraid, TrueNAS or a Raspberry Pi. Replace a file, reload the page, done.
   - icon: 🌍
     title: Altcoins and any currency
-    details: BTC plus the top 20 altcoins out of the box, more with one line. Money in USD, EUR, GBP, CHF, CZK, PLN and 20 more.
+    details: BTC plus the top 20 altcoins out of the box, more with one line. Money in USD, EUR, GBP, CHF, CZK, PLN and 22 more.
 ---
 
 <script setup>
