@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.github
+src/generated
+*.log
+.env
+*.env
+# your own data never goes into the image; the example files are needed for the build
+data/*
+!data/*.example.sql
+!data/*.example.json
+scripts/local

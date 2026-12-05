@@ -1,0 +1,16 @@
+node_modules/
+dist/
+src/generated/
+*.log
+tsconfig.tsbuildinfo
+.env
+*.env
+
+# Your data stays on your machine: only the *.example.* files are published.
+data/*
+!data/*.example.sql
+!data/*.example.json
+!data/README.md
+
+# your own import scripts (see docs/PROMPTS.md), their keys and caches
+scripts/local/

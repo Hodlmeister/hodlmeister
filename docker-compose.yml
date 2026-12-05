@@ -1,0 +1,18 @@
+# docker compose up -d   ->   http://<this machine>:8090
+# Put your btc_ledger.sql (+ altcoin_ledger.sql, config.json, coins.json) into ./data next to this file.
+# Never expose this port to the internet: the app has no login. See docs/DEPLOY.md.
+services:
+  hodlmeister:
+    image: ghcr.io/hodlmeister/hodlmeister:latest
+    # build: .                             # ...or build it yourself from this folder instead
+    container_name: hodlmeister
+    restart: unless-stopped
+    ports:
+      - "8090:8080"
+    volumes:
+      - ./data:/usr/share/nginx/html/data:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

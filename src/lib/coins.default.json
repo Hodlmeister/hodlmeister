@@ -1,0 +1,23 @@
+{
+  "BTC": {"name": "Bitcoin", "gecko": "bitcoin", "binance": ["BTCUSDT"]},
+  "ETH": {"name": "Ethereum", "gecko": "ethereum", "binance": ["ETHUSDT"]},
+  "BNB": {"name": "BNB", "gecko": "binancecoin", "binance": ["BNBUSDT"]},
+  "XRP": {"name": "XRP", "gecko": "ripple", "binance": ["XRPUSDT"]},
+  "SOL": {"name": "Solana", "gecko": "solana", "binance": ["SOLUSDT"]},
+  "TRX": {"name": "TRON", "gecko": "tron", "binance": ["TRXUSDT"]},
+  "ZEC": {"name": "Zcash", "gecko": "zcash", "binance": ["ZECUSDT"]},
+  "HYPE": {"name": "Hyperliquid", "gecko": "hyperliquid", "binance": ["HYPEUSDT"]},
+  "LEO": {"name": "LEO Token", "gecko": "leo-token", "binance": []},
+  "DOGE": {"name": "Dogecoin", "gecko": "dogecoin", "binance": ["DOGEUSDT"]},
+  "LINK": {"name": "Chainlink", "gecko": "chainlink", "binance": ["LINKUSDT"]},
+  "WBT": {"name": "WhiteBIT Coin", "gecko": "whitebit", "binance": []},
+  "XMR": {"name": "Monero", "gecko": "monero", "binance": []},
+  "ADA": {"name": "Cardano", "gecko": "cardano", "binance": ["ADAUSDT"]},
+  "XLM": {"name": "Stellar", "gecko": "stellar", "binance": ["XLMUSDT"]},
+  "NEAR": {"name": "NEAR Protocol", "gecko": "near", "binance": ["NEARUSDT"]},
+  "BCH": {"name": "Bitcoin Cash", "gecko": "bitcoin-cash", "binance": ["BCHUSDT"]},
+  "BTW": {"name": "Bitway", "gecko": "bitway", "binance": []},
+  "CC": {"name": "Canton", "gecko": "canton-network", "binance": []},
+  "LTC": {"name": "Litecoin", "gecko": "litecoin", "binance": ["LTCUSDT"]},
+  "AVAX": {"name": "Avalanche", "gecko": "avalanche-2", "binance": ["AVAXUSDT"]}
+}

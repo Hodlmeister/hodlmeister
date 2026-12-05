@@ -1,0 +1,376 @@
+/* Home tab: portfolio hero over a WebGL particle scene, then the live Bitcoin network.
+   Colors per mode: the two blocks below (the 3D palettes are PALETTES in CryptoScene.tsx). */
+
+.home-view {
+  touch-action: manipulation; /* a double-tap empties the orb, it must not zoom */
+  --hv-display: 'Segoe UI Variable Display', 'SF Pro Display', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --hv-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  --hv-radius: 22px;
+  --hv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--hv-text);
+}
+.home-view[data-mode='dark'] {
+  --hv-bg: #07080c;
+  --hv-text: #eef2f8;
+  --hv-text-2: #9ba5b7;
+  --hv-text-3: #687285;
+  --hv-accent: #3b82f6;   /* electric blue */
+  --hv-accent-2: #10e5a5; /* emerald */
+  --hv-accent-3: #f7a440; /* bitcoin gold */
+  --hv-pos: #34d399;
+  --hv-neg: #fb7185;
+  --hv-glass: rgba(15, 18, 28, 0.55);
+  --hv-glass-strong: rgba(15, 18, 28, 0.8);
+  --hv-border: rgba(255, 255, 255, 0.09);
+  --hv-border-hi: rgba(255, 255, 255, 0.18);
+  --hv-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+  --hv-cube-glass: rgba(9, 13, 24, 0.78);
+  --hv-cube-text: #f4f7fc;
+  --hv-cube-glow: 55%;
+  --hv-cube-line: rgba(255, 255, 255, 0.05);
+  --hv-blend: plus-lighter;
+}
+.home-view[data-mode='light'] {
+  --hv-bg: #f8fafc;
+  --hv-text: #0b1220;
+  --hv-text-2: #475569;
+  --hv-text-3: #7d8aa0;
+  --hv-accent: #1d4ed8;   /* deep blue */
+  --hv-accent-2: #0d9488; /* teal */
+  --hv-accent-3: #d9620b; /* copper */
+  --hv-pos: #047857;
+  --hv-neg: #be123c;
+  --hv-glass: rgba(255, 255, 255, 0.6);
+  --hv-glass-strong: rgba(255, 255, 255, 0.85);
+  --hv-border: rgba(15, 23, 42, 0.09);
+  --hv-border-hi: rgba(15, 23, 42, 0.18);
+  --hv-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.25);
+  --hv-cube-glass: rgba(255, 255, 255, 0.78);
+  --hv-cube-text: #0b1220;
+  --hv-cube-glow: 30%;
+  --hv-cube-line: rgba(15, 23, 42, 0.06);
+  --hv-blend: normal;
+}
+.home-view .pos { color: var(--hv-pos); }
+.home-view .neg { color: var(--hv-neg); }
+.home-view a { color: inherit; }
+.home-view :focus-visible { outline: 2px solid var(--hv-accent); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------------------------------------------------------------- background layers
+   Negative z-index in the root stacking context: above the page background, below all content.
+   Keep their ancestors free of z-index / transform, or they would cover the page instead. */
+.hv-backdrop { position: fixed; inset: 0; z-index: -2; background: var(--hv-bg); transition: background-color 0.6s var(--hv-ease); }
+.scene { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.scene canvas { display: block; }
+.hv-veil {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 55% at 20% 42%, color-mix(in srgb, var(--hv-bg) 78%, transparent), transparent 72%),
+    radial-gradient(ellipse 120% 70% at 50% 115%, color-mix(in srgb, var(--hv-bg) 80%, transparent), transparent 60%);
+}
+@media (max-width: 760px) {
+  .hv-veil { background: linear-gradient(to bottom, color-mix(in srgb, var(--hv-bg) 55%, transparent), color-mix(in srgb, var(--hv-bg) 72%, transparent)); }
+}
+
+/* ---------------------------------------------------------------- glass */
+.home-view .glass {
+  background: var(--hv-glass);
+  border: 1px solid var(--hv-border);
+  border-radius: var(--hv-radius);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: var(--hv-shadow);
+  transition: background-color 0.6s var(--hv-ease), border-color 0.3s;
+}
+/* phones: blurring over a live canvas is costly, a denser fill reads just as well */
+@media (max-width: 720px) { .home-view .glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--hv-glass-strong); } }
+
+/* ---------------------------------------------------------------- hero: the portfolio */
+.hv-hero { display: flex; flex-direction: column; justify-content: center; padding: 40px 0 0; min-height: min(78vh, 720px); }
+/* the copy keeps to the left half: the 3D sphere floats on the right */
+.hv-hero-copy { min-width: 0; max-width: 640px; container-type: inline-size; font-family: var(--hv-display); }
+@media (max-width: 760px) { .hv-hero { padding-top: 26px; min-height: 0; } }
+.hv-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 7px 14px 7px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--hv-text-2);
+  border: 1px solid var(--hv-border); background: var(--hv-glass); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.hv-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hv-accent-2); box-shadow: 0 0 12px var(--hv-accent-2); }
+.hv-value {
+  margin: 0; font-size: clamp(40px, 15cqi, 104px); font-weight: 800; letter-spacing: -0.05em; line-height: 1;
+  white-space: nowrap; font-variant-numeric: tabular-nums; min-height: 1em;
+}
+.hv-result {
+  margin-top: 26px; display: flex; flex-direction: column; gap: 2px;
+  opacity: 0; transform: translateY(12px) scale(0.98); transform-origin: left center;
+  transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+.hv-result.in { opacity: 1; transform: none; }
+.hv-label { font: 600 12px var(--hv-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--hv-text-3); }
+.hv-pl { font-size: clamp(26px, 8cqi, 44px); font-weight: 750; letter-spacing: -0.035em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hv-note { font-size: 12.5px; color: var(--hv-text-3); }
+.hv-mix { margin-top: 30px; max-width: 520px; }
+.hv-mix-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; gap: 3px; transform-origin: left; }
+.hv-mix-bar i { display: block; border-radius: 99px; }
+.hv-mix-legend { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; color: var(--hv-text-2); }
+.hv-mix-legend > span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.hv-mix-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.hv-mix-legend b { color: var(--hv-text); font-weight: 650; font-variant-numeric: tabular-nums; }
+.hv-muted { color: var(--hv-text-3); }
+
+/* how to play with the orb */
+.hv-hint { display: inline-flex; align-items: center; gap: 10px; margin: 34px 0 0; font: 500 12px var(--hv-mono); letter-spacing: 0.04em; color: var(--hv-text-3); }
+.hv-hint-orb {
+  width: 9px; height: 9px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 35%, var(--hv-accent-3), var(--hv-accent) 70%);
+  box-shadow: 0 0 10px var(--hv-accent-3); animation: hv-orb 2.4s var(--hv-ease) infinite;
+}
+@keyframes hv-orb { 50% { transform: scale(1.5); box-shadow: 0 0 18px var(--hv-accent-3); } }
+
+/* ---------------------------------------------------------------- section heads */
+.hv-section { padding: 60px 0 10px; }
+.hv-section-head { margin-bottom: 34px; font-family: var(--hv-display); }
+.hv-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font: 600 12.5px var(--hv-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--hv-accent-2); }
+.hv-h2 { margin: 0; font-size: clamp(2.1rem, 4.6vw, 4rem); line-height: 1; font-weight: 800; letter-spacing: -0.045em; }
+.hv-muted-strong { color: var(--hv-text-3); }
+.hv-pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--hv-text-3); flex: none; }
+.hv-pulse[data-state='live'] { background: var(--hv-pos); }
+.hv-pulse[data-state='snapshot'] { background: var(--hv-accent-3); }
+.hv-pulse[data-state='offline'] { background: var(--hv-neg); }
+.hv-pulse[data-state='live']::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--hv-pos); animation: hv-ping 1.8s var(--hv-ease) infinite; }
+@keyframes hv-ping { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+
+/* ---------------------------------------------------------------- block strip: glass prisms on a chain of light */
+.hv-strip { overflow-x: auto; padding: 26px 4px 12px; margin: 0 -4px; scrollbar-width: thin; }
+.hv-strip-row { display: flex; align-items: flex-start; gap: 18px; width: max-content; margin: 0 auto; padding-right: 12px; }
+.hv-strip-empty { padding: 60px 0; text-align: center; color: var(--hv-text-3); }
+.hv-block { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: none; width: 122px; text-decoration: none; }
+.hv-block-label { font: 650 13px var(--hv-mono); color: var(--hv-text); white-space: nowrap; letter-spacing: 0.02em; }
+.hv-block.projected .hv-block-label { color: var(--hv-text-2); font-weight: 500; }
+.hv-block-foot { font: 500 11.5px var(--hv-mono); color: var(--hv-text-3); max-width: 122px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.hv-cube {
+  --face-d: 14px;
+  --edge: color-mix(in srgb, var(--fee) 70%, transparent);
+  position: relative; width: 104px; height: 104px; margin-right: var(--face-d);
+  border: 1px solid var(--edge);
+  background:
+    linear-gradient(var(--hv-cube-line) 1px, transparent 1px) 0 0 / 13px 13px,
+    linear-gradient(90deg, var(--hv-cube-line) 1px, transparent 1px) 0 0 / 13px 13px,
+    linear-gradient(160deg, color-mix(in srgb, var(--fee) 10%, var(--hv-cube-glass)), var(--hv-cube-glass));
+  box-shadow:
+    0 0 22px -6px color-mix(in srgb, var(--fee) var(--hv-cube-glow), transparent),
+    inset 0 0 20px -8px color-mix(in srgb, var(--fee) var(--hv-cube-glow), transparent);
+  color: var(--hv-cube-text);
+  transition: transform 0.4s var(--hv-ease), box-shadow 0.4s var(--hv-ease);
+}
+.home-view[data-mode='dark'] .hv-cube { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); }
+/* top and side faces: skewed planes that make it a prism */
+.hv-cube-top, .hv-cube-side { position: absolute; display: block; border: 1px solid var(--edge); pointer-events: none; }
+.hv-cube-top {
+  left: -1px; top: calc(-1 * var(--face-d) - 1px); width: calc(100% + 2px); height: var(--face-d);
+  transform: skewX(-45deg); transform-origin: bottom;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--fee) 22%, var(--hv-cube-glass)), color-mix(in srgb, var(--fee) 38%, var(--hv-cube-glass)));
+}
+.hv-cube-side {
+  top: -1px; right: calc(-1 * var(--face-d) - 1px); width: var(--face-d); height: calc(100% + 2px);
+  transform: skewY(-45deg); transform-origin: left;
+  background: linear-gradient(to top, color-mix(in srgb, var(--fee) 45%, #000) 0 var(--fill), color-mix(in srgb, var(--fee) 8%, var(--hv-cube-glass)) var(--fill));
+}
+/* the fill level: a charged cell with a bright surface line */
+.hv-cube-level {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--fill); display: block; pointer-events: none;
+  background:
+    repeating-linear-gradient(to top, transparent 0 3px, color-mix(in srgb, var(--fee) 18%, transparent) 3px 4px),
+    linear-gradient(to top, color-mix(in srgb, var(--fee) 78%, transparent), color-mix(in srgb, var(--fee) 26%, transparent));
+  border-top: 1.5px solid var(--fee);
+  box-shadow: 0 -3px 14px -3px var(--fee);
+}
+/* a scan line sweeping down the glass */
+.hv-cube-scan {
+  position: absolute; inset: 0; display: block; overflow: hidden; pointer-events: none; mix-blend-mode: var(--hv-blend);
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--fee) 35%, transparent) 70%, color-mix(in srgb, #fff 55%, var(--fee)) 96%, transparent) no-repeat;
+  background-size: 100% 26%;
+  animation: hv-scan 4.2s linear infinite;
+  opacity: 0.55;
+}
+.hv-block:nth-child(2n) .hv-cube-scan { animation-delay: -1.3s; }
+.hv-block:nth-child(3n) .hv-cube-scan { animation-delay: -2.7s; }
+@keyframes hv-scan { from { background-position: 0 -40%; } to { background-position: 0 140%; } }
+
+.hv-cube-body { position: relative; height: 100%; padding: 8px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; font-variant-numeric: tabular-nums; }
+.hv-cube-body b { font-size: 14px; font-weight: 750; letter-spacing: -0.01em; }
+.hv-cube-body small { font: 500 10px var(--hv-mono); opacity: 0.85; }
+.hv-cube-body span { font-size: 12px; font-weight: 600; }
+.hv-cube-body em { font: normal 500 10.5px var(--hv-mono); opacity: 0.85; margin-top: 2px; }
+
+/* mined: lift and flare on hover; the newest one breathes */
+.hv-block.mined:hover .hv-cube {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px -10px color-mix(in srgb, var(--fee) 70%, transparent), inset 0 0 26px -6px color-mix(in srgb, var(--fee) 60%, transparent);
+}
+.hv-block.latest .hv-cube { animation: hv-breathe 2.8s var(--hv-ease) infinite; }
+@keyframes hv-breathe {
+  50% { box-shadow: 0 0 36px -4px color-mix(in srgb, var(--fee) 75%, transparent), inset 0 0 26px -6px color-mix(in srgb, var(--fee) 60%, transparent); }
+}
+
+/* projected: holograms drawn in points, like the particle scene, that flicker a little */
+.hv-block.projected .hv-cube {
+  border-style: dotted; border-width: 2px;
+  background:
+    linear-gradient(var(--hv-cube-line) 1px, transparent 1px) 0 0 / 13px 13px,
+    linear-gradient(90deg, var(--hv-cube-line) 1px, transparent 1px) 0 0 / 13px 13px,
+    color-mix(in srgb, var(--hv-cube-glass) 55%, transparent);
+  box-shadow: inset 0 0 18px -8px color-mix(in srgb, var(--fee) var(--hv-cube-glow), transparent);
+  animation: hv-flicker 5s steps(1) infinite;
+}
+.hv-block.projected .hv-cube-top, .hv-block.projected .hv-cube-side {
+  border-style: dotted; border-width: 2px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--fee) 45%, transparent) 0 0.8px, transparent 1.3px) 0 0 / 5px 5px;
+}
+/* the level: a field of points, a bright lattice and a dimmer one between it, drifting slowly upwards */
+.hv-block.projected .hv-cube-level {
+  --dot: radial-gradient(circle, var(--fee) 0 1.1px, transparent 1.6px);
+  --dot-dim: radial-gradient(circle, color-mix(in srgb, var(--fee) 45%, transparent) 0 0.8px, transparent 1.3px);
+  background: var(--dot) 0 0 / 6px 6px, var(--dot-dim) 3px 3px / 6px 6px;
+  border-top: 2px dotted var(--fee); box-shadow: none;
+  animation: hv-drift 6s linear infinite;
+}
+@keyframes hv-drift { to { background-position: 0 -36px, 3px -33px; } }
+@keyframes hv-flicker { 0%, 100% { opacity: 0.9; } 46% { opacity: 0.6; } 47% { opacity: 0.92; } 82% { opacity: 0.75; } 83% { opacity: 0.9; } }
+
+/* the chain: a link of light to the right neighbour, a pulse running along it towards "now" */
+.hv-link {
+  position: absolute; top: 50%; left: calc(100% + var(--face-d)); width: 22px; height: 2px; display: block; pointer-events: none;
+  background: linear-gradient(90deg, var(--edge), color-mix(in srgb, var(--hv-text-3) 50%, transparent));
+}
+.hv-link b {
+  position: absolute; top: -2px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--fee); box-shadow: 0 0 10px var(--fee);
+  animation: hv-link-left 1.8s linear infinite;
+}
+.hv-block.projected .hv-link b { animation-name: hv-link-right; }
+@keyframes hv-link-left { from { left: 100%; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { left: -6px; opacity: 0; } }
+@keyframes hv-link-right { from { left: -6px; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { left: 100%; opacity: 0; } }
+
+/* mining now: a light chases round the edges, the level ripples, the nonce ticks, a bridge joins the chain */
+@property --hv-spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.hv-block.mining .hv-block-label, .hv-block.next .hv-block-label { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11.5px; }
+.hv-block.mining .hv-block-label { display: inline-flex; align-items: center; gap: 7px; color: var(--hv-accent-3); }
+.hv-block.next .hv-block-label { color: var(--hv-text); }
+.hv-live { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--hv-accent-3); box-shadow: 0 0 8px var(--hv-accent-3); }
+.hv-live::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--hv-accent-3); animation: hv-ping 1.4s var(--hv-ease) infinite; }
+.hv-block.mining .hv-cube {
+  border-style: solid; border-width: 1px; opacity: 1; animation: hv-mine 2.2s var(--hv-ease) infinite;
+  background:
+    linear-gradient(var(--hv-cube-line) 1px, transparent 1px) 0 0 / 13px 13px,
+    linear-gradient(90deg, var(--hv-cube-line) 1px, transparent 1px) 0 0 / 13px 13px,
+    linear-gradient(160deg, color-mix(in srgb, var(--fee) 14%, var(--hv-cube-glass)), var(--hv-cube-glass));
+}
+@keyframes hv-mine {
+  0%, 100% { box-shadow: 0 0 22px -6px color-mix(in srgb, var(--fee) 60%, transparent), inset 0 0 20px -8px color-mix(in srgb, var(--fee) 50%, transparent); }
+  50% { box-shadow: 0 0 44px -2px color-mix(in srgb, var(--fee) 85%, transparent), inset 0 0 30px -6px color-mix(in srgb, var(--fee) 70%, transparent); }
+}
+.hv-block.mining .hv-cube-top, .hv-block.mining .hv-cube-side { border-style: solid; border-width: 1px; background: color-mix(in srgb, var(--fee) 26%, var(--hv-cube-glass)); }
+/* the level is being filled: stripes run upwards and the surface glows brighter */
+.hv-block.mining .hv-cube-level {
+  border-top: 1.5px solid var(--fee); box-shadow: 0 -4px 18px -2px var(--fee);
+  background:
+    radial-gradient(circle, color-mix(in srgb, #fff 45%, var(--fee)) 0 1.2px, transparent 1.8px) 0 0 / 6px 6px,
+    radial-gradient(circle, color-mix(in srgb, var(--fee) 60%, transparent) 0 0.9px, transparent 1.4px) 3px 3px / 6px 6px,
+    linear-gradient(to top, color-mix(in srgb, var(--fee) 40%, transparent), color-mix(in srgb, var(--fee) 8%, transparent));
+  animation: hv-fill 1.2s linear infinite;
+}
+/* transactions streaming in: the points rise, the bright ones faster */
+@keyframes hv-fill { to { background-position: 0 -24px, 3px -9px, 0 0; } }
+.hv-block.mining .hv-cube-scan { animation-duration: 1.6s; opacity: 0.8; }
+/* a comet of light running round the front face */
+.hv-cube-ring {
+  position: absolute; inset: -4px; display: block; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--hv-spin), transparent 0 62%, color-mix(in srgb, var(--fee) 60%, transparent) 78%, #fff 88%, var(--fee) 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 6px var(--fee));
+  animation: hv-spin 1.8s linear infinite;
+}
+@keyframes hv-spin { to { --hv-spin: 360deg; } }
+.hv-nonce { font: 600 11px var(--hv-mono); color: var(--hv-accent-3); white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0.9; }
+/* up next: the hologram steadies and its link to the mining block runs brighter */
+.hv-block.next .hv-cube { animation: none; opacity: 0.95; }
+.hv-block.next .hv-link b { animation-duration: 1.2s; }
+/* the bridge: from the mining block across "now" to the newest block of the chain */
+.hv-link.bridge { width: 62px; height: 2px; background: linear-gradient(90deg, var(--fee), color-mix(in srgb, var(--hv-accent-2) 70%, transparent)); box-shadow: 0 0 10px color-mix(in srgb, var(--fee) 60%, transparent); }
+.hv-link.bridge b { width: 8px; height: 8px; top: -3px; animation: hv-link-right 1.1s linear infinite; }
+
+/* now: a beam of light between the mempool and the chain */
+.hv-divider { position: relative; align-self: stretch; width: 2px; margin: 18px 10px 26px; }
+.hv-divider i {
+  position: absolute; inset: 0; display: block; border-radius: 2px;
+  background: linear-gradient(to bottom, transparent, var(--hv-accent-2) 20%, var(--hv-accent) 80%, transparent);
+  box-shadow: 0 0 14px var(--hv-accent-2);
+  animation: hv-beam 2.6s var(--hv-ease) infinite;
+}
+@keyframes hv-beam { 50% { opacity: 0.55; } }
+.hv-divider span {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%; padding: 4px 9px; border-radius: 999px;
+  font: 700 10.5px var(--hv-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--hv-accent-2);
+  background: var(--hv-bg); border: 1px solid color-mix(in srgb, var(--hv-accent-2) 60%, transparent);
+  box-shadow: 0 0 16px -2px color-mix(in srgb, var(--hv-accent-2) 60%, transparent);
+}
+
+/* ---------------------------------------------------------------- tiles */
+.hv-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+@media (max-width: 1000px) { .hv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .hv-tiles { grid-template-columns: minmax(0, 1fr); } }
+.hv-tile { position: relative; overflow: hidden; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 250px; }
+.hv-tile::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--hv-accent) 14%, transparent), transparent 45%);
+}
+.hv-tile:hover::before { opacity: 1; }
+.hv-tile:hover { border-color: var(--hv-border-hi); }
+.hv-tile > * { position: relative; }
+.hv-tile-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.hv-tile-head h3 { margin: 0; font: 650 12.5px var(--hv-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--hv-text-2); }
+.hv-tile-note { font-size: 12px; color: var(--hv-text-3); white-space: nowrap; }
+.hv-big { position: relative; overflow: hidden; font-family: var(--hv-display); font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.hv-big > span { display: inline-block; }
+.hv-big small { font-size: 15px; font-weight: 550; letter-spacing: 0; color: var(--hv-text-3); }
+.hv-up { color: var(--hv-neg); }   /* harder mining */
+.hv-down { color: var(--hv-pos); } /* easier mining */
+.hv-kv { margin: auto 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+.hv-kv div { min-width: 0; }
+.hv-kv dt { font-size: 11.5px; color: var(--hv-text-3); }
+.hv-kv dd { margin: 2px 0 0; font-size: 14.5px; font-weight: 650; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hv-hash { font: 12px/1.55 var(--hv-mono); color: var(--hv-text-2); word-break: break-all; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--hv-text) 5%, transparent); }
+
+.hv-fees { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hv-fees li { display: grid; grid-template-columns: 12px 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--hv-border); }
+.hv-fees li:first-child { border-top: 0; }
+.hv-fees i { grid-row: span 2; width: 10px; height: 10px; border-radius: 50%; background: var(--hv-text-3); box-shadow: 0 0 10px currentColor; }
+.hv-fees span { font-size: 13.5px; color: var(--hv-text-2); }
+.hv-fees b { font-size: 16px; font-weight: 750; font-variant-numeric: tabular-nums; text-align: right; }
+.hv-fees em { grid-column: 3; font-style: normal; font-size: 12px; color: var(--hv-text-3); text-align: right; font-variant-numeric: tabular-nums; }
+
+.hv-txs { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.hv-txs a { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 6px 8px; margin: 0 -8px; border-radius: 10px; text-decoration: none; transition: background-color 0.2s; }
+.hv-txs a:hover { background: color-mix(in srgb, var(--hv-text) 6%, transparent); }
+.hv-txs code { grid-row: span 2; font: 12px var(--hv-mono); color: var(--hv-text-3); }
+.hv-txs b { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hv-txs .hv-muted { grid-column: 2; font-size: 12px; font-variant-numeric: tabular-nums; }
+.hv-txs i { grid-row: 1 / span 2; grid-column: 3; font-style: normal; font: 650 11.5px var(--hv-mono); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+
+.hv-bar { position: relative; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--hv-text) 9%, transparent); }
+.hv-bar i { position: absolute; inset: 0; border-radius: 99px; background: linear-gradient(90deg, var(--hv-accent), var(--hv-accent-2)); }
+.hv-bar b { position: absolute; top: -4px; width: 2px; height: 16px; margin-left: -1px; background: var(--hv-text); border-radius: 2px; }
+.hv-gauge { display: grid; gap: 8px; }
+.hv-gauge-label { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--hv-text-3); font-variant-numeric: tabular-nums; }
+
+.hv-source { margin: 22px 0 0; font-size: 12.5px; color: var(--hv-text-3); max-width: 760px; line-height: 1.55; }
+
+/* ---------------------------------------------------------------- reduced motion: CSS loops stop too */
+@media (prefers-reduced-motion: reduce) {
+  .hv-pulse::after, .hv-hint-orb, .hv-cube, .hv-cube-scan, .hv-cube-level, .hv-cube-ring, .hv-live::after, .hv-link b, .hv-divider i { animation: none !important; }
+  .hv-cube-scan { display: none; }
+  .hv-result, .hv-cube { transition: none; }
+}

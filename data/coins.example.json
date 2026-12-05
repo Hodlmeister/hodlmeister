@@ -1,0 +1,5 @@
+{
+  "_comment": "Optional. Coins the app doesn't know yet, or a different price source for one it knows. Copy to coins.json. gecko = the id in the coin's coingecko.com URL; binance = Binance USDT pairs for the daily history, [] if Binance doesn't list it.",
+  "HBAR": { "name": "Hedera", "gecko": "hedera-hashgraph", "binance": ["HBARUSDT"] },
+  "POL": { "name": "Polygon (POL)", "gecko": "polygon-ecosystem-token", "binance": ["MATICUSDT", "POLUSDT"] }
+}
