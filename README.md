@@ -4,11 +4,16 @@
 computed from your own trade ledger. It runs on your PC or your NAS. Your data never leaves your machine: no
 account, no cloud, no tracking.
 
-**[Documentation](https://hodlmeister.github.io/hodlmeister/)** ·
-**[Live demo](https://hodlmeister.github.io/hodlmeister/demo/)** (made-up example trades) ·
-**[Quick start](https://hodlmeister.github.io/hodlmeister/quick-start)**
+<p align="center">
+  <a href="https://hodlmeister.github.io/hodlmeister/demo/"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-f7931a?style=for-the-badge&logo=bitcoin&logoColor=white"></a>
+  &nbsp;
+  <a href="https://hodlmeister.github.io/hodlmeister/quick-start"><img alt="Quick start" src="https://img.shields.io/badge/Quick_start-2ea043?style=for-the-badge&logo=nodedotjs&logoColor=white"></a>
+  &nbsp;
+  <a href="https://hodlmeister.github.io/hodlmeister/"><img alt="Documentation" src="https://img.shields.io/badge/Documentation-1f6feb?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
+</p>
+<p align="center"><sub>The demo runs on made-up example trades.</sub></p>
 
-![Hodlmeister with example data](docs/public/screenshots/home-dark.webp)
+[![Hodlmeister with example data](docs/public/screenshots/home-dark.webp)](https://hodlmeister.github.io/hodlmeister/demo/)
 
 - **Bitcoin:** value, profit and loss, cost basis and break-even, the BTC chart with every one of your trades,
   bull and bear phases, per-exchange and per-year tables, and a forecast at any price you pick.
