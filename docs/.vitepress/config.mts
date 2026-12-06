@@ -35,7 +35,14 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/hodlmeister/favicon.svg' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'Hodlmeister: your Bitcoin portfolio, on your own machine' }],
-    ['meta', { property: 'og:image', content: `${SITE}screenshots/home-dark.webp` }],
+    ['meta', { property: 'og:description', content: 'Self-hosted dashboard for Bitcoin and altcoins, computed from your own trade ledger. No account, no cloud, no tracking.' }],
+    ['meta', { property: 'og:url', content: SITE }],
+    // Also the repository's social preview on GitHub (Settings → Social preview). Shows the example data only.
+    ['meta', { property: 'og:image', content: `${SITE}social-preview.png` }],
+    ['meta', { property: 'og:image:width', content: '1280' }],
+    ['meta', { property: 'og:image:height', content: '640' }],
+    ['meta', { property: 'og:image:alt', content: 'Hodlmeister: your Bitcoin portfolio, on your own machine' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ],
   markdown: {
     anchor: { slugify: githubSlug },
