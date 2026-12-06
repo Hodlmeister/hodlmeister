@@ -1,0 +1,54 @@
+name: Bug report
+description: Something doesn't work or shows wrong numbers.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. **This issue is public.** Never paste your real ledger, exchange exports,
+        API keys, wallet addresses or a screenshot with your real amounts. If a number is wrong, show it with a
+        few made-up rows instead (start from `data/btc_ledger.example.sql`).
+
+        Before you start, the [FAQ](https://hodlmeister.github.io/hodlmeister/faq) covers the common banners
+        and errors.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you run Hodlmeister?
+      options:
+        - On my PC (npm run dev)
+        - Docker on my PC
+        - Docker on a NAS (Synology, QNAP, Unraid, TrueNAS…)
+        - The live demo
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The Docker image tag (e.g. 1.0.0, latest, edge), or the output of `git log -1 --format=%h`.
+      placeholder: "1.0.0"
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: "Firefox 140 on Windows 11"
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of `npm run check`
+      description: If the problem is about your data. Check that it shows no amounts you'd rather keep private.
+      render: text
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Made-up ledger rows that show the problem, errors from the browser console (F12), screenshots of the example data.

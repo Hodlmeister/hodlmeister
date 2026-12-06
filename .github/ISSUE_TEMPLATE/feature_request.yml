@@ -1,0 +1,22 @@
+name: Feature request
+description: An idea for a new view, number, chart or coin.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to see?
+      description: What you want to find out or do, and why the app doesn't let you today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+      description: Optional. A sketch, an example, another app that does it well.
+  - type: markdown
+    attributes:
+      value: |
+        Some things are out of scope on purpose: logins and cloud sync, connecting to exchanges from the app,
+        stocks and ETFs, and anything that sends your ledger off your machine. See
+        [How it works](https://hodlmeister.github.io/hodlmeister/how-it-works).
