@@ -1,8 +1,14 @@
-# Hodlmeister
+<p align="center">
+  <img src="public/favicon.svg" width="96" height="96" alt="">
+</p>
 
-**Your Bitcoin portfolio, on your own machine.** A self-hosted dashboard for your Bitcoin and altcoins,
-computed from your own trade ledger. It runs on your PC or your NAS. Your data never leaves your machine: no
-account, no cloud, no tracking.
+<h1 align="center">Hodlmeister</h1>
+
+<p align="center">
+  <b>Your Bitcoin portfolio, on your own machine.</b><br>
+  A self-hosted dashboard for your Bitcoin and altcoins, computed from your own trade ledger.<br>
+  It runs on your PC or your NAS. Your data never leaves your machine: no account, no cloud, no tracking.
+</p>
 
 <p align="center">
   <a href="https://hodlmeister.github.io/hodlmeister/demo/"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-f7931a?style=for-the-badge&logo=bitcoin&logoColor=white"></a>
@@ -12,6 +18,11 @@ account, no cloud, no tracking.
   <a href="https://hodlmeister.github.io/hodlmeister/"><img alt="Documentation" src="https://img.shields.io/badge/Documentation-1f6feb?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
 </p>
 <p align="center"><sub>The demo runs on made-up example trades.</sub></p>
+<p align="center">
+  <a href="https://github.com/Hodlmeister/hodlmeister/actions/workflows/build.yml"><img alt="Build" src="https://github.com/Hodlmeister/hodlmeister/actions/workflows/build.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="DONATE.md"><img alt="Donate" src="https://img.shields.io/badge/donate-Bitcoin%20%C2%B7%20Ethereum-f7931a?logo=bitcoin&logoColor=white"></a>
+</p>
 
 [![Hodlmeister with example data](docs/public/screenshots/home-dark.webp)](https://hodlmeister.github.io/hodlmeister/demo/)
 
